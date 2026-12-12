@@ -13,6 +13,7 @@ html[data-theme="dark"]{color-scheme:dark;background:#111b18;color:#edf6ef}html[
 @media print{body{display:block;background:white;padding:0;color:#14231f;-webkit-print-color-adjust:exact;print-color-adjust:exact}.calculator{display:none}.print-document{display:block;font:10pt/1.4 Arial,sans-serif}.print-document h1{font-size:20pt}.print-document h2{font-size:14pt;margin:16px 0 8px}.print-document .result{display:block;margin-top:16px}.print-document .metrics{grid-template-columns:1fr 1fr}.print-document .metric strong{font-size:16pt}.print-document .scripts{grid-template-columns:repeat(3,minmax(0,1fr))}.print-document .script-card{break-inside:avoid}.print-document .note,.print-document button,.print-document .actions-note{display:none!important}.print-document .principles,.print-document .explanation{break-inside:auto}@page{margin:14mm}}
 @media print{
   @page{size:A4;margin:10mm 10mm 10mm 20mm}
+  html, body{height:auto;min-height:0;margin:0;padding:0;overflow:visible}
   .print-document{font:10pt/1.25 Arial,sans-serif}
   .print-document h1{font-size:18pt;line-height:1.15;margin:0 0 16px}
   .print-document h2{font-size:11pt;line-height:1.2;margin:0 0 8px}
