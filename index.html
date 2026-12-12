@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор скидки</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+
+
+</head>
+<body>
+<main class="calculator">
+<div class="theme-bar"><label for="theme">Тема</label><select id="theme" aria-label="Тема оформления"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+<p class="eyebrow">Расчёт цены</p>
+<h1>Максимальная скидка</h1>
+<p class="intro">Узнайте, какую скидку можно предложить клиенту, сохранив нужную маржу.</p>
+<form id="calculator" novalidate>
+<div class="fields">
+<div><label for="price">Базовая цена</label><div class="input"><input id="price" type="text" autocomplete="off" inputmode="decimal" placeholder="Например, 10 000" required><span class="unit">₽</span></div></div>
+<div><label for="cost">Себестоимость</label><div class="input"><input id="cost" type="text" autocomplete="off" inputmode="decimal" placeholder="Например, 6 000" required><span class="unit">₽</span></div></div>
+<div><label for="margin">Минимальная маржа</label><div class="input"><input id="margin" type="text" autocomplete="off" inputmode="decimal" placeholder="Например, 25" required><span class="unit">%</span></div><p class="hint">Доля прибыли в цене продажи</p></div>
+<div><label for="discount">Желаемая скидка <span class="optional">необязательно</span></label><div class="input"><input id="discount" type="text" autocomplete="off" inputmode="decimal" placeholder="Например, 15"><span class="unit">%</span></div><p class="hint">Проверим, допустима ли она</p></div>
+</div>
+<div id="error" class="alert error" role="alert" hidden></div>
+<button type="submit">Рассчитать скидку</button>
+<button type="reset" class="reset">Очистить</button>
+</form>
+<section id="result" class="result" aria-live="polite" hidden>
+<h2>Результат расчёта</h2><div class="metrics"><div class="metric"><span>Минимальная цена</span><strong id="min-price"></strong></div><div class="metric"><span id="desired-price-label">Цена с желаемой скидкой</span><strong id="desired-price"></strong></div><div class="metric"><span>Сумма максимальной скидки</span><strong id="discount-amount"></strong></div><div class="metric"><span id="profit-label">Прибыль</span><strong id="profit"></strong></div><div class="metric"><span>Максимальная скидка</span><strong id="max-discount"></strong></div><div class="metric"><span>Фактическая маржа</span><strong id="actual-margin"></strong></div></div><div id="warning" class="alert" hidden></div>
+<details class="principles"><summary>Как получились эти цифры</summary><div class="principles-body"><p id="principle-margin"></p><p id="principle-price"></p><p id="principle-discount"></p><p id="principle-profit"></p><p>Прибыль рассчитана по указанной себестоимости. Налоги, комиссии и другие расходы отдельно не учитываются.</p></div></details>
+<div class="explanation"><h3>Обоснование цены для клиента</h3><div class="scripts"><div class="script-card"><p id="script-value"></p><button type="button" class="reset copy-script" data-script="script-value">Скопировать текст</button></div></div><div class="actions"><button type="button" id="save-pdf">Скачать в PDF</button></div><p id="copy-status" class="actions-note" role="status" aria-live="polite"></p><p class="actions-note">В PDF попадёт полный расчёт, включая себестоимость и маржу. В окне печати выберите «Сохранить как PDF».</p></div>
+</section>
+<p class="footer">Расчёт показывает предельную скидку относительно базовой цены.</p>
+</main>
+<article class="print-document" id="print-document" aria-label="Полный расчёт для печати"></article>
+
+</body>
+</html>
